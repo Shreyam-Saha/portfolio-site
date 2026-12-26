@@ -9,7 +9,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
-import { Home, Briefcase, Award, FolderOpen, Mail, Menu, X } from "lucide-react";
+import { Home, Briefcase, Award, FolderOpen, Mail, Menu } from "lucide-react";
 import "./Navbar.css";
 
 function Navbar() {
@@ -44,8 +44,9 @@ function Navbar() {
                 key={item.path}
                 to={item.path}
                 className={`navbar-item ${isActive(item.path) ? "active" : ""}`}
+                aria-current={isActive(item.path) ? "page" : undefined}
               >
-                <Icon className="nav-icon" />
+                <Icon className="nav-icon" aria-hidden="true" />
                 {item.label}
               </Link>
             );
@@ -56,8 +57,13 @@ function Navbar() {
         <div className="mobile-menu-wrapper">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="mobile-menu-button">
-                <Menu className="menu-icon" />
+              <Button
+                variant="ghost"
+                size="icon"
+                className="mobile-menu-button"
+                aria-label="Open navigation"
+              >
+                <Menu className="menu-icon" aria-hidden="true" />
               </Button>
             </SheetTrigger>
             
@@ -79,9 +85,10 @@ function Navbar() {
                       key={item.path}
                       to={item.path}
                       className={`mobile-nav-item ${isActive(item.path) ? "active" : ""}`}
+                      aria-current={isActive(item.path) ? "page" : undefined}
                       onClick={() => setOpen(false)}
                     >
-                      <Icon className="mobile-nav-icon" />
+                      <Icon className="mobile-nav-icon" aria-hidden="true" />
                       <span>{item.label}</span>
                     </Link>
                   );
