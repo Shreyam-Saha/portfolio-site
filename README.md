@@ -39,6 +39,8 @@ src/
 
 ## 🛠️ Development
 
+Use Node.js 26 LTS. The `.nvmrc` file pins the current release, and Vercel uses the latest 26.x patch.
+
 ```bash
 # Install dependencies
 npm install
