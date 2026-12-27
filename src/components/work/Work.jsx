@@ -1,6 +1,3 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { Briefcase, GraduationCap, TrendingUp } from "lucide-react";
 import "./Work.css";
 
@@ -51,73 +48,61 @@ function Work() {
   ];
 
   return (
-    <div className="work-page">
+    <main className="work-page">
       <div className="work-content">
-        <h1 className="work-title">Work Experience & Education</h1>
-        <p className="work-subtitle">My professional journey and learning path</p>
-        
-        <Separator className="work-separator" />
-        
-        <div className="timeline">
-          {experiences.map((exp, index) => {
+        <header className="work-intro">
+          <h1 className="work-title">Work Experience &amp; Education</h1>
+          <p className="work-subtitle">My professional journey and learning path</p>
+        </header>
+
+        <ol className="timeline" aria-label="Career and education timeline">
+          {experiences.map((exp) => {
             const Icon = exp.icon;
             return (
-              <div key={index} className="timeline-item">
-                <div className="timeline-marker">
+              <li key={`${exp.company}-${exp.role}`} className="timeline-item">
+                <div className="timeline-marker" aria-hidden="true">
                   <div className={`timeline-dot ${exp.type}`}>
                     <Icon className="timeline-icon" />
                   </div>
-                  {index < experiences.length - 1 && (
-                    <div className="timeline-line"></div>
-                  )}
+                  <div className="timeline-line" />
                 </div>
-                
-                <Card className="experience-card">
-                  <CardHeader>
-                    <div className="card-header-content">
-                      <div>
-                        <Badge variant="secondary" className="period-badge">
-                          {exp.period}
-                        </Badge>
-                        <CardTitle className="role-title">{exp.role}</CardTitle>
-                        <CardDescription className="company-info">
-                          {exp.company} • {exp.location}
-                        </CardDescription>
-                      </div>
-                    </div>
-                  </CardHeader>
-                  
-                  <CardContent>
-                    <ul className="highlights-list">
-                      {exp.highlights.map((highlight, idx) => (
-                        <li key={idx} className="highlight-item">
-                          {highlight}
-                        </li>
-                      ))}
-                    </ul>
-                    
-                    <div className="tags-container">
-                      {exp.tags.map((tag, idx) => (
-                        <Badge key={idx} variant="outline" className="tag-badge">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
+
+                <article className="experience-card">
+                  <header className="experience-header">
+                    <p className="period-badge">{exp.period}</p>
+                    <h2 className="role-title">{exp.role}</h2>
+                    <p className="company-info">
+                      {exp.company} <span aria-hidden="true">•</span> {exp.location}
+                    </p>
+                  </header>
+
+                  <ul className="highlights-list">
+                    {exp.highlights.map((highlight) => (
+                      <li key={highlight} className="highlight-item">
+                        {highlight}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <ul className="tags-container" aria-label={`${exp.role} skills`}>
+                    {exp.tags.map((tag) => (
+                      <li key={tag} className="tag-badge">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </li>
             );
           })}
-        </div>
-        
-        <Card className="looking-card">
-          <CardContent className="looking-content">
-            <TrendingUp className="looking-icon" />
-            <p className="looking-text">Looking for Opportunities...</p>
-          </CardContent>
-        </Card>
+        </ol>
+
+        <p className="looking-status">
+          <TrendingUp className="looking-icon" aria-hidden="true" />
+          <span>Looking for Opportunities...</span>
+        </p>
       </div>
-    </div>
+    </main>
   );
 }
 
