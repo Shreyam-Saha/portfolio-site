@@ -3,6 +3,8 @@
   position: fixed;
   top: 0;
   width: 100vw;
+  height: 80px;
+  box-sizing: border-box;
   z-index: 1000;
   background: #171a1c;
   border-bottom: 1px solid #373d3e;
@@ -18,6 +20,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  height: 100%;
+  box-sizing: border-box;
   max-width: 1400px;
   margin: 0 auto;
   padding: 1rem 2rem;
@@ -197,6 +201,10 @@
 }
 
 @media (max-width: 480px) {
+  .header {
+    height: 70px;
+  }
+
   .navbar {
     padding: 0.875rem 1rem;
   }
