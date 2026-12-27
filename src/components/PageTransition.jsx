@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import PropTypes from "prop-types";
 
 const pageVariants = {
@@ -29,9 +29,18 @@ const pageVariants = {
 };
 
 function PageTransition({ children }) {
+  const shouldReduceMotion = useReducedMotion();
+  const variants = shouldReduceMotion
+    ? {
+        initial: { opacity: 1, y: 0, scale: 1 },
+        animate: { opacity: 1, y: 0, scale: 1, transition: { duration: 0 } },
+        exit: { opacity: 1, y: 0, scale: 1, transition: { duration: 0 } }
+      }
+    : pageVariants;
+
   return (
     <motion.div
-      variants={pageVariants}
+      variants={variants}
       initial="initial"
       animate="animate"
       exit="exit"
