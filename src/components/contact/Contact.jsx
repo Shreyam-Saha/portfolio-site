@@ -69,7 +69,7 @@ function Contact() {
   };
 
   return (
-    <main className="contact-page" aria-labelledby="contact-title">
+    <main className="contact-page" id="main-content" aria-labelledby="contact-title">
       <div className="contact-content">
         <section className="contact-intro">
           <h1 className="contact-title" id="contact-title">Get In Touch</h1>

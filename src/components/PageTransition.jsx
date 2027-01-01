@@ -4,26 +4,22 @@ import PropTypes from "prop-types";
 const pageVariants = {
   initial: {
     opacity: 0,
-    y: 20,
-    scale: 0.98
+    y: 8
   },
   animate: {
     opacity: 1,
     y: 0,
-    scale: 1,
     transition: {
-      duration: 0.5,
-      ease: [0.6, -0.05, 0.01, 0.99],
-      staggerChildren: 0.1
+      duration: 0.3,
+      ease: [0.22, 1, 0.36, 1]
     }
   },
   exit: {
     opacity: 0,
-    y: -20,
-    scale: 0.98,
+    y: -4,
     transition: {
-      duration: 0.3,
-      ease: [0.6, -0.05, 0.01, 0.99]
+      duration: 0.16,
+      ease: [0.22, 1, 0.36, 1]
     }
   }
 };
@@ -32,9 +28,9 @@ function PageTransition({ children }) {
   const shouldReduceMotion = useReducedMotion();
   const variants = shouldReduceMotion
     ? {
-        initial: { opacity: 1, y: 0, scale: 1 },
-        animate: { opacity: 1, y: 0, scale: 1, transition: { duration: 0 } },
-        exit: { opacity: 1, y: 0, scale: 1, transition: { duration: 0 } }
+        initial: { opacity: 1, y: 0 },
+        animate: { opacity: 1, y: 0, transition: { duration: 0 } },
+        exit: { opacity: 1, y: 0, transition: { duration: 0 } }
       }
     : pageVariants;
 

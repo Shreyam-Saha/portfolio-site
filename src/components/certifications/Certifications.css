@@ -1,22 +1,21 @@
 .certifications-page {
-  --cert-background: #171a1c;
-  --cert-surface: #202426;
-  --cert-border: #373d3e;
-  --cert-text: #f0f1ec;
-  --cert-secondary: #b9beb8;
-  --cert-muted: #929991;
-  --cert-accent: #c5d2ae;
-  --cert-accent-ink: #20251b;
+  --cert-background: var(--site-paper);
+  --cert-surface: var(--site-panel);
+  --cert-border: var(--site-line);
+  --cert-text: var(--site-ink);
+  --cert-secondary: var(--site-muted);
+  --cert-muted: var(--site-soft);
+  --cert-accent: var(--site-accent);
+  --cert-accent-ink: var(--site-paper);
 
   box-sizing: border-box;
   width: 100vw;
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - 72px);
   margin-left: calc(50% - 50vw);
-  margin-bottom: -2rem;
-  padding: 3.5rem 2rem 4rem;
+  padding: 3.75rem 2rem 4rem;
   color: var(--cert-text);
   background: var(--cert-background);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: inherit;
 }
 
 .certifications-page *,
@@ -51,20 +50,8 @@
 }
 
 .certifications-header {
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  align-items: start;
-  gap: 1rem;
   padding-bottom: 2.4rem;
   border-bottom: 1px solid var(--cert-border);
-}
-
-.certifications-award-icon {
-  width: 1.65rem;
-  height: 1.65rem;
-  margin-top: 0.35rem;
-  color: var(--cert-accent);
-  stroke-width: 1.7;
 }
 
 .certifications-title {
@@ -109,13 +96,13 @@
   justify-content: space-between;
   padding: 1.25rem 1.35rem;
   border: 1px solid var(--cert-border);
-  border-radius: 6px;
+  border-radius: 2px;
   background: var(--cert-surface);
   transition: border-color 160ms ease;
 }
 
 .certification-card:hover {
-  border-color: #66715d;
+  border-color: var(--site-accent);
 }
 
 .certification-details {
@@ -133,7 +120,7 @@
   justify-content: center;
   padding: 0.65rem;
   border: 1px solid var(--cert-border);
-  border-radius: 4px;
+  border-radius: 2px;
   background: var(--cert-background);
 }
 
@@ -176,9 +163,9 @@
 }
 
 .status-badge.completed {
-  border-color: #59634f;
+  border-color: var(--site-accent);
   color: var(--cert-accent);
-  background: rgba(197, 210, 174, 0.08);
+  background: var(--site-accent-pale);
 }
 
 .status-icon {
@@ -203,7 +190,7 @@
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: #66715d;
+  text-decoration-color: var(--site-accent);
   text-underline-offset: 0.22em;
   transition: color 160ms ease, text-decoration-color 160ms ease;
 }
@@ -250,20 +237,12 @@
 
 @media (max-width: 600px) {
   .certifications-page {
-    min-height: calc(100vh - 70px);
-    margin-bottom: -1rem;
+    min-height: calc(100vh - 68px);
     padding: 2.5rem 1rem 2.5rem;
   }
 
   .certifications-header {
-    grid-template-columns: 1.5rem minmax(0, 1fr);
-    gap: 0.75rem;
     padding-bottom: 2rem;
-  }
-
-  .certifications-award-icon {
-    width: 1.35rem;
-    height: 1.35rem;
   }
 
   .certifications-title {

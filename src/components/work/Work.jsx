@@ -1,4 +1,3 @@
-import { Briefcase, GraduationCap, TrendingUp } from "lucide-react";
 import "./Work.css";
 
 function Work() {
@@ -8,7 +7,6 @@ function Work() {
       role: "Software Developer",
       company: "Amdocs",
       location: "Pune",
-      icon: Briefcase,
       type: "current",
       highlights: [
         "Leveraged Kibana, ElasticSearchDB, Grafana, and Kubernetes in a cloud environment using Azure to manage and monitor microservices.",
@@ -23,7 +21,6 @@ function Work() {
       role: "Intern",
       company: "Telaverge Communications",
       location: "Bangalore",
-      icon: TrendingUp,
       type: "completed",
       highlights: [
         "Honed skills in React.js and various front-end tools.",
@@ -37,7 +34,6 @@ function Work() {
       role: "Bachelor's Degree in Computer Science & Engineering",
       company: "Siliguri Institute of Technology",
       location: "Siliguri",
-      icon: GraduationCap,
       type: "education",
       highlights: [
         "Actively participated in tech sessions and workshops.",
@@ -48,31 +44,39 @@ function Work() {
   ];
 
   return (
-    <main className="work-page">
+    <main className="work-page" id="main-content">
       <div className="work-content">
         <header className="work-intro">
-          <h1 className="work-title">Work Experience &amp; Education</h1>
-          <p className="work-subtitle">My professional journey and learning path</p>
+          <h1 className="work-title">Experience &amp; education</h1>
+          <p className="work-subtitle">
+            A path through frontend development, cloud platforms and computer science.
+          </p>
         </header>
 
         <ol className="timeline" aria-label="Career and education timeline">
           {experiences.map((exp) => {
-            const Icon = exp.icon;
             return (
-              <li key={`${exp.company}-${exp.role}`} className="timeline-item">
+              <li
+                key={`${exp.company}-${exp.role}`}
+                className={`timeline-item ${exp.type}`}
+              >
+                <p className="timeline-period">{exp.period}</p>
                 <div className="timeline-marker" aria-hidden="true">
-                  <div className={`timeline-dot ${exp.type}`}>
-                    <Icon className="timeline-icon" />
-                  </div>
-                  <div className="timeline-line" />
+                  <span className={`timeline-dot ${exp.type}`} />
+                  <span className="timeline-line" />
                 </div>
 
                 <article className="experience-card">
                   <header className="experience-header">
-                    <p className="period-badge">{exp.period}</p>
+                    {exp.type === "current" && (
+                      <p className="current-role-label">
+                        <span className="current-role-indicator" aria-hidden="true" />
+                        Current role
+                      </p>
+                    )}
                     <h2 className="role-title">{exp.role}</h2>
                     <p className="company-info">
-                      {exp.company} <span aria-hidden="true">•</span> {exp.location}
+                      {exp.company}, {exp.location}
                     </p>
                   </header>
 
@@ -97,10 +101,6 @@ function Work() {
           })}
         </ol>
 
-        <p className="looking-status">
-          <TrendingUp className="looking-icon" aria-hidden="true" />
-          <span>Looking for Opportunities...</span>
-        </p>
       </div>
     </main>
   );

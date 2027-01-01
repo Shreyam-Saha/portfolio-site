@@ -1,91 +1,182 @@
-/* Global or index.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* Shadcn Theme Variables */
-    --background: 222 47% 11%;
-    --foreground: 222 47% 91%;
-    --card: 222 47% 11%;
-    --card-foreground: 222 47% 91%;
-    --popover: 222 47% 11%;
-    --popover-foreground: 222 47% 91%;
-    --primary: 195 100% 50%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 217 91% 60%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 195 100% 50%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 222 47% 91%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 195 100% 50%;
-    --radius: 0.5rem;
-    
-    /* Custom Color Palette */
-    --color-bg-primary: #0a0e27;
-    --color-bg-secondary: #151933;
-    --color-bg-elevated: #1a1f3a;
-    
-    --color-accent-cyan: #00d9ff;
-    --color-accent-pink: #ff6b9d;
-    --color-accent-mint: #00ffa3;
-    
-    --color-text-primary: #e8eaed;
-    --color-text-secondary: #a0a5b9;
-    --color-text-muted: #6b7280;
+    color-scheme: light;
+    --background: 150 18% 96%;
+    --foreground: 186 23% 17%;
+    --card: 150 20% 93%;
+    --card-foreground: 186 23% 17%;
+    --popover: 150 18% 96%;
+    --popover-foreground: 186 23% 17%;
+    --primary: 164 32% 35%;
+    --primary-foreground: 150 18% 98%;
+    --secondary: 150 17% 91%;
+    --secondary-foreground: 186 23% 17%;
+    --muted: 150 17% 91%;
+    --muted-foreground: 174 10% 40%;
+    --accent: 164 32% 35%;
+    --accent-foreground: 150 18% 98%;
+    --destructive: 0 70% 48%;
+    --destructive-foreground: 150 18% 98%;
+    --border: 154 15% 85%;
+    --input: 154 15% 85%;
+    --ring: 164 32% 35%;
+    --radius: 0.25rem;
+
+    --site-paper: #f4f7f4;
+    --site-panel: #eaf0ec;
+    --site-line: #d3dfda;
+    --site-ink: #1d3031;
+    --site-muted: #5d706d;
+    --site-soft: #687b77;
+    --site-accent: #3f7669;
+    --site-accent-pale: #dce9e2;
+    --site-accent-hover: #35685c;
+    --site-accent-ink: #ffffff;
+    --site-intro-wash: #b96f4d;
+    --site-error: #a63838;
   }
-  
+
   * {
     @apply border-border;
   }
-  
+
+  html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
   body {
     @apply bg-background text-foreground;
-    font-family: "Roboto Mono", "Google Sans Code", monospace, system-ui, sans-serif;
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--site-paper);
+    color: var(--site-ink);
+    font-family: "DM Sans", "Segoe UI", sans-serif;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  ::selection {
+    color: var(--site-ink);
+    background: #c7d9cf;
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: 190 18% 11%;
+  --foreground: 140 18% 94%;
+  --card: 188 18% 16%;
+  --card-foreground: 140 18% 94%;
+  --popover: 190 18% 11%;
+  --popover-foreground: 140 18% 94%;
+  --primary: 150 29% 67%;
+  --primary-foreground: 190 20% 12%;
+  --secondary: 188 18% 16%;
+  --secondary-foreground: 140 18% 94%;
+  --muted: 188 18% 16%;
+  --muted-foreground: 150 12% 70%;
+  --accent: 150 29% 67%;
+  --accent-foreground: 190 20% 12%;
+  --destructive: 0 72% 68%;
+  --destructive-foreground: 190 20% 12%;
+  --border: 186 16% 27%;
+  --input: 186 16% 27%;
+  --ring: 150 29% 67%;
+
+  --site-paper: #141d1f;
+  --site-panel: #1c292a;
+  --site-line: #314243;
+  --site-ink: #edf3ef;
+  --site-muted: #bdcac5;
+  --site-soft: #9eafa8;
+  --site-accent: #91c3aa;
+  --site-accent-pale: #293d35;
+  --site-accent-hover: #a4d3b9;
+  --site-accent-ink: #14211c;
+  --site-intro-wash: #e0ad68;
+  --site-error: #ffaaa2;
 }
 
 a {
-  font-weight: 500;
-  color: var(--color-accent-cyan);
-  text-decoration: inherit;
-  transition: color 0.3s ease;
+  color: inherit;
+  text-decoration: none;
 }
 
-a:hover {
-  color: var(--color-accent-pink);
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 4px;
 }
 
-body {
-  max-width: 100vw;
-  min-height: 100vh;
-  overflow-y: auto;
-  background: var(--color-bg-primary);
+body,
+body * {
+  transition:
+    color 1s ease,
+    background-color 1s ease,
+    border-color 1s ease;
 }
 
-/* Font variations for different elements */
-h1, h2, h3, h4, h5, h6 {
-  font-family: "Google Sans Code", "Roboto Mono", monospace;
-  font-weight: 600;
+::view-transition-old(root) {
+  z-index: 0;
+  animation: none;
 }
 
-code, pre, kbd, samp {
-  font-family: "Roboto Mono", monospace;
-  font-weight: 400;
+::view-transition-new(root) {
+  z-index: 1;
+  animation: theme-reveal 1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-p, span, div {
-  font-family: "Roboto Mono", monospace;
+:root[data-intro-reveal]::view-transition-new(root) {
+  animation: theme-reveal 2s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  filter:
+    drop-shadow(
+      0 0 2px color-mix(in srgb, var(--site-intro-wash) 95%, white)
+    )
+    drop-shadow(
+      0 0 9px color-mix(in srgb, var(--site-intro-wash) 52%, transparent)
+    );
 }
 
-/* Keep dark theme consistent - no light mode switching */
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at 100% 0);
+  }
+
+  to {
+    clip-path: circle(150vmax at 100% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+}

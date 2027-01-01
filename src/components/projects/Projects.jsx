@@ -4,7 +4,7 @@ import "./Projects.css";
 
 function Projects() {
   return (
-    <main className="projects-page-container">
+    <main className="projects-page-container" id="main-content">
       <div className="projects-content">
         <header className="projects-header">
           <h1 className="projects-title">Featured Projects</h1>
