@@ -1,13 +1,12 @@
-import { Award, CheckCircle, Clock, ExternalLink } from "lucide-react";
+import { CheckCircle, Clock, ExternalLink } from "lucide-react";
 import certificationCardData from "../../constants/certification";
 import "./Certifications.css";
 
 function Certifications() {
   return (
-    <main className="certifications-page">
+    <main className="certifications-page" id="main-content">
       <div className="certifications-content">
         <header className="certifications-header">
-          <Award className="certifications-award-icon" aria-hidden="true" />
           <div>
             <h1 className="certifications-title">Certifications &amp; Achievements</h1>
             <p className="certifications-subtitle">

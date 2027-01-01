@@ -14,7 +14,8 @@ function Home() {
     "Azure",
     "Python",
     "ELK Stack",
-    "Grafana"
+    "Grafana",
+    "Elastic"
   ];
 
   const socialLinks = [
@@ -36,24 +37,24 @@ function Home() {
   ];
 
   return (
-    <main className="home-container">
+    <main className="home-container" id="main-content">
       <div className="home-content">
         <section className="hero-grid" aria-labelledby="profile-name">
           <div className="hero-copy">
             <h1 className="profile-name" id="profile-name">
               Shreyam Saha
             </h1>
-            <p className="profile-title">Software Developer</p>
+            <p className="profile-title">
+              Software developer building cloud and platform tools.
+            </p>
             <p className="bio-text">
-              Software developer with over 3 years of experience building scalable,
-              efficient solutions. Currently at Amdocs, working with modern cloud
-              technologies and DevOps tools. Microsoft Azure certified with a passion
-              for continuous learning and exploring cutting-edge tech.
+              I work across cloud infrastructure, observability and developer
+              tooling—turning complex systems into tools people can use.
             </p>
 
             <div className="hero-actions">
               <a className="primary-action" href="#selected-work">
-                Explore selected work
+                See selected projects
                 <FiArrowDownRight aria-hidden="true" />
               </a>
               <Link className="secondary-action" to="/contact">
@@ -72,13 +73,48 @@ function Home() {
           </div>
         </section>
 
+        <div className="profile-details">
+          <section className="tech-stack-section" aria-labelledby="tech-stack-heading">
+            <h2 className="section-title" id="tech-stack-heading">
+              Tools I work with
+            </h2>
+            <ul className="tech-stack">
+              {techStack.map((tech) => (
+                <li className="tech-item" key={tech}>
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <nav className="social-links" aria-labelledby="socials-heading">
+            <h2 className="section-title" id="socials-heading">
+              Socials
+            </h2>
+            <div className="social-link-list">
+              {socialLinks.map((link) => (
+                <a
+                  className="social-link"
+                  key={link.name}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <link.icon aria-hidden="true" />
+                  {link.name}
+                </a>
+              ))}
+            </div>
+          </nav>
+        </div>
+
         <section className="selected-work" id="selected-work" aria-labelledby="work-heading">
           <div className="work-heading-row">
             <h2 className="work-heading" id="work-heading">
-              Selected work
+              Selected projects
             </h2>
             <Link className="all-projects-link" to="/projects">
-              Projects page
+              All projects
               <FiArrowUpRight aria-hidden="true" />
             </Link>
           </div>
@@ -98,6 +134,7 @@ function Home() {
                     <FiArrowUpRight aria-hidden="true" />
                   </a>
                 </div>
+                <p className="project-summary">{project.description}</p>
                 <ul className="project-tech-list" aria-label={`${project.title} technologies`}>
                   {project.technologies.map((technology) => (
                     <li key={technology}>{technology}</li>
@@ -107,36 +144,6 @@ function Home() {
             ))}
           </div>
         </section>
-
-        <div className="profile-details">
-          <section className="tech-stack-section" aria-labelledby="tech-stack-heading">
-            <h2 className="section-title" id="tech-stack-heading">
-              Current toolkit
-            </h2>
-            <ul className="tech-stack">
-              {techStack.map((tech) => (
-                <li className="tech-item" key={tech}>
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <nav className="social-links" aria-label="Social profiles">
-            {socialLinks.map((link) => (
-              <a
-                className="social-link"
-                key={link.name}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <link.icon aria-hidden="true" />
-                {link.name}
-              </a>
-            ))}
-          </nav>
-        </div>
       </div>
     </main>
   );

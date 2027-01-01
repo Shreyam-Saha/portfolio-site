@@ -1,21 +1,20 @@
 .projects-page-container {
-  --projects-background: #171a1c;
-  --projects-surface: #202426;
-  --projects-border: #373d3e;
-  --projects-text: #f0f1ec;
-  --projects-secondary: #b9beb8;
-  --projects-muted: #929991;
-  --projects-accent: #c5d2ae;
+  --projects-background: var(--site-paper);
+  --projects-surface: var(--site-panel);
+  --projects-border: var(--site-line);
+  --projects-text: var(--site-ink);
+  --projects-secondary: var(--site-muted);
+  --projects-muted: var(--site-soft);
+  --projects-accent: var(--site-accent);
 
   box-sizing: border-box;
   width: 100vw;
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - 72px);
   margin-left: calc(50% - 50vw);
-  margin-bottom: -2rem;
-  padding: 3.5rem 2rem 4rem;
+  padding: 3.75rem 2rem 4rem;
   color: var(--projects-text);
   background: var(--projects-background);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: inherit;
 }
 
 .projects-page-container a {
@@ -44,8 +43,9 @@
 }
 
 .projects-header {
-  max-width: 760px;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--projects-border);
 }
 
 .projects-title {
@@ -74,13 +74,13 @@
   min-width: 0;
   padding: clamp(1.25rem, 2.2vw, 1.7rem);
   border: 1px solid var(--projects-border);
-  border-radius: 6px;
+  border-radius: 2px;
   background: var(--projects-surface);
   transition: border-color 160ms ease;
 }
 
 .project-card:hover {
-  border-color: #58614f;
+  border-color: var(--site-accent);
 }
 
 .project-card-heading {
@@ -104,7 +104,7 @@
 .featured-badge {
   flex-shrink: 0;
   padding: 0.25rem 0.55rem;
-  border: 1px solid #59634d;
+  border: 1px solid #b4c8be;
   border-radius: 999px;
   color: var(--projects-accent);
   font-size: 0.75rem;
@@ -180,13 +180,13 @@
 
 @media (max-width: 600px) {
   .projects-page-container {
-    min-height: calc(100vh - 70px);
-    margin-bottom: -1rem;
+    min-height: calc(100vh - 68px);
     padding: 2.5rem 1rem 2.5rem;
   }
 
   .projects-header {
-    margin-bottom: 1.8rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.9rem;
   }
 
   .projects-title {

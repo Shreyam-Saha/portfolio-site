@@ -12,7 +12,7 @@ export const projects = [
     id: 2,
     title: "Carwise",
     description:
-      "Enterprise-grade Kubernetes cluster monitoring dashboard with real-time metrics, multi-cluster support, and comprehensive health tracking. Features dark/light themes, resource utilization gauges, deployment monitoring, and deep-dive analytics across nodes, pods, and services.",
+      "A full-stack application built with React, Express, Supabase and Tailwind CSS.",
     technologies: ["React", "Express JS", "Supabase", "Tailwind CSS"],
     demo: "https://car-wise-shreyam-sahas-projects.vercel.app/",
     featured: true
